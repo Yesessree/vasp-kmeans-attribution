@@ -1,0 +1,106 @@
+
+==============================================================================
+STEP 1: LOAD RAW TRANSACTIONS (no names, no labels)
+==============================================================================
+61,030 transfers. First 5 rows:
+
+      txhash  timestamp                from                         to    value
+0x0000000000 1700000117         cp_00013611 w_exchange_hot_wallet_0027 0.086443
+0x0000000001 1700000247         cp_00014004 w_exchange_hot_wallet_0028 0.888281
+0x0000000002 1700000590         cp_00024470    w_custodial_wallet_0006 0.500000
+0x0000000003 1700000701 w_private_user_0365                cp_00039863 0.010531
+0x0000000004 1700000899 w_private_user_0060                cp_00038887 0.023729
+
+==============================================================================
+STEP 2: ONE WALLET'S ACTIVITY (a deposit-address wallet)
+==============================================================================
+      txhash  timestamp        from                              to    value
+0x00000051b1 1702656465 cp_00021142 w_exchange_deposit_address_0003 0.014042
+0x000000528a 1702682801 cp_00021130 w_exchange_deposit_address_0003 0.024578
+0x0000005296 1702684387 cp_00021139 w_exchange_deposit_address_0003 0.627107
+0x0000005456 1702737988 cp_00021138 w_exchange_deposit_address_0003 0.021759
+0x000000558c 1702773669 cp_00021141 w_exchange_deposit_address_0003 0.063672
+0x00000055ff 1702788954 cp_00021133 w_exchange_deposit_address_0003 0.119680
+... many different senders, each sending a small amount, then (later) one sweep out.
+
+==============================================================================
+STEP 3: ENGINEER FEATURES: frequency, counterparty and flow pattern
+==============================================================================
+4,986 wallets x 18 features. Three example wallets:
+
+                                 tx_count  unique_senders  unique_receivers  in_out_ratio  repeat_cp_share  round_share  batch_out_share
+wallet                                                                                                                                  
+w_exchange_deposit_address_0003        24              22                 1          7.67             0.08         0.00              0.0
+w_payment_processor_0005              227              79               148          0.54             0.00         0.00              1.0
+w_private_user_0010                    12               3                 4          0.56             1.00         0.33              0.0
+
+==============================================================================
+STEP 4: LOG-COMPRESS AND STANDARDISE (z-scores)
+==============================================================================
+Correlated features dropped: ['active_day_ratio', 'cp_entropy']. Same three wallets in z-scores:
+
+                                 tx_count  unique_senders  unique_receivers  in_out_ratio  repeat_cp_share  round_share  batch_out_share
+wallet                                                                                                                                  
+w_exchange_deposit_address_0003      1.59            2.92             -0.16          3.00            -5.27        -0.58            -0.09
+w_payment_processor_0005             4.25            4.53              5.64         -0.85            -5.78        -0.58            11.12
+w_private_user_0010                  0.80            0.66              1.07         -0.82             0.25         1.57            -0.09
+(+4.5 means 4.5 standard deviations above the average wallet.)
+
+==============================================================================
+STEP 5: CHOOSE k, THEN RUN K-MEANS (no labels used)
+==============================================================================
+ k   inertia  silhouette  davies_bouldin
+ 4 43543.929       0.347           1.334
+ 5 38312.260       0.355           1.159
+ 6 34050.326       0.212           1.234
+ 7 29974.251       0.366           0.955
+ 8 25877.312       0.257           1.010
+ 9 22329.523       0.259           0.998
+10 20618.582       0.234           1.088
+11 19262.654       0.239           1.087
+12 18242.158       0.242           1.014
+13 17431.666       0.229           1.058
+14 16765.267       0.228           1.100
+15 16205.034       0.231           1.138
+
+Chosen k = 7 (best combined silhouette and Davies-Bouldin rank)
+
+Cluster sizes: {0: 285, 1: 3592, 2: 40, 3: 469, 4: 98, 5: 423, 6: 79}
+
+==============================================================================
+STEP 6: MATCH EACH CLUSTER TO A VASP BEHAVIOUR PROFILE
+==============================================================================
+                  attributed_type  distance  confidence  size
+cluster                                                      
+0                    private_user     0.206       0.838   285
+1                    private_user     0.121       0.920  3592
+2               payment_processor     0.033       0.795    40
+3                        otc_desk     0.037       0.587   469
+4             exchange_hot_wallet     0.014       0.926    98
+5                    private_user     0.223       0.629   423
+6        exchange_deposit_address     0.225       0.472    79
+
+The three example wallets:
+
+                                 cluster           attributed_type
+wallet                                                            
+w_exchange_deposit_address_0003        6  exchange_deposit_address
+w_payment_processor_0005               2         payment_processor
+w_private_user_0010                    3                  otc_desk
+
+==============================================================================
+STEP 7: VALIDATE with confirmed VASP wallets (labels opened ONLY now)
+==============================================================================
+250 confirmed wallets scored.
+Attribution accuracy 0.756 | macro-F1 0.705
+Cluster purity 0.828 | ARI 0.783 | NMI 0.870
+
+Confusion matrix (rows = confirmed, columns = attributed):
+                          custodial_wa  exchange_dep  exchange_hot  otc_desk  payment_proc
+custodial_wallet                     0             0            58         2             0
+exchange_deposit_address             0            79             0         1             0
+exchange_hot_wallet                  0             0            40         0             0
+otc_desk                             0             0             0        30             0
+payment_processor                    0             0             0         0            40
+
+NOTE: synthetic data, so these scores only show the code works; they are not real-world accuracy.

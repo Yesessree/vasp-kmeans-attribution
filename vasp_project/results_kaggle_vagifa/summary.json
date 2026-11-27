@@ -1,0 +1,61 @@
+{
+  "k": 11,
+  "n_rows": 9841,
+  "features": [
+    "Avg min between sent tnx",
+    "Avg min between received tnx",
+    "Time Diff between first and last (Mins)",
+    "Sent tnx",
+    "Received Tnx",
+    "Number of Created Contracts",
+    "Unique Received From Addresses",
+    "Unique Sent To Addresses",
+    "min value received",
+    "max value received",
+    "min val sent",
+    "max val sent",
+    "min value sent to contract",
+    "max val sent to contract",
+    "total ether received",
+    "total ether balance",
+    "Total ERC20 tnxs",
+    "ERC20 total Ether received",
+    "ERC20 total ether sent",
+    "ERC20 total Ether sent contract",
+    "ERC20 uniq sent addr",
+    "ERC20 uniq sent addr.1",
+    "ERC20 min val rec",
+    "ERC20 min val sent"
+  ],
+  "cluster_quality_vs_label": {
+    "purity": 0.7873183619550859,
+    "ARI": 0.025250842310151785,
+    "NMI": 0.09534573697940076
+  },
+  "label_rate_per_cluster": {
+    "0": 0.012,
+    "1": 0.3066,
+    "2": 0.1768,
+    "3": 0.0,
+    "4": 0.149,
+    "5": 0.5214,
+    "6": 0.0768,
+    "7": 0.0355,
+    "8": 0.2,
+    "9": 0.1111,
+    "10": 0.0
+  },
+  "cluster_sizes": {
+    "0": 2077,
+    "1": 2502,
+    "2": 328,
+    "3": 2,
+    "4": 1255,
+    "5": 2008,
+    "6": 794,
+    "7": 846,
+    "8": 10,
+    "9": 18,
+    "10": 1
+  }
+}

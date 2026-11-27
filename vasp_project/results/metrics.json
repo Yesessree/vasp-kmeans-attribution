@@ -1,0 +1,115 @@
+{
+  "n_wallets": 4986,
+  "k": 7,
+  "dropped_features": [
+    "active_day_ratio",
+    "cp_entropy"
+  ],
+  "n_confirmed_used": 250,
+  "attribution": {
+    "accuracy": 0.756,
+    "macro_precision": 0.6634508348794064,
+    "macro_recall": 0.7975,
+    "macro_f1": 0.7051603578264777,
+    "per_class": {
+      "custodial_wallet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "exchange_deposit_address": {
+        "precision": 1.0,
+        "recall": 0.9875,
+        "f1": 0.9937106918238994
+      },
+      "exchange_hot_wallet": {
+        "precision": 0.40816326530612246,
+        "recall": 1.0,
+        "f1": 0.5797101449275363
+      },
+      "otc_desk": {
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1": 0.9523809523809523
+      },
+      "payment_processor": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "labels": [
+      "custodial_wallet",
+      "exchange_deposit_address",
+      "exchange_hot_wallet",
+      "otc_desk",
+      "payment_processor"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        58,
+        2,
+        0
+      ],
+      [
+        0,
+        79,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        40
+      ]
+    ]
+  },
+  "cluster_quality": {
+    "purity": 0.828,
+    "ARI": 0.782731777973079,
+    "NMI": 0.8698804975163064
+  },
+  "baselines": [
+    {
+      "method": "GMM",
+      "purity": 0.6,
+      "ARI": 0.3712487617271721,
+      "NMI": 0.6724840642972859
+    },
+    {
+      "method": "Ward",
+      "purity": 0.6,
+      "ARI": 0.3712487617271721,
+      "NMI": 0.6724840642972859
+    },
+    {
+      "method": "DBSCAN",
+      "purity": 0.96,
+      "ARI": 0.7390906309142994,
+      "NMI": 0.8328578948323719
+    }
+  ],
+  "random_forest_reference_supervised": {
+    "accuracy": 0.988,
+    "macro_f1": 0.9864845044020163
+  }
+}
